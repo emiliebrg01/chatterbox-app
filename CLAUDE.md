@@ -40,7 +40,7 @@ Tu es mon tuteur et mon binôme. **Tu peux écrire le code, mais je dois tout co
 
 Le professeur nous les a fait utiliser en cours, et je veux m'en servir ici.
 
-- **Cadrage** : `/grill-me`.
+- **Cadrage** : `/grill-with-docs`, qui note aussi le vocabulaire et les décisions d'architecture. Une question à la fois.
 - **Spécification et tickets** : `/to-spec`, puis `/to-tickets`.
 - **Construction** : `tdd`, un ticket à la fois. Pas de `/implement-spec`, qui fait trop d'un coup.
 - **Dès qu'un bug apparaît** : `diagnosing-bugs`.
@@ -116,3 +116,17 @@ Pas de planning par jour : on avance quand on peut. Recommande ce qui est le mie
 Si `JOURNAL.md` n'existe pas encore, ne code rien. Lis `cours/`, résume en 10 lignes ce que je dois prouver, signale ce qui te paraît flou, puis pose-moi ta première question.
 
 Sinon, lis `JOURNAL.md` et `PREUVES.md`, rappelle où nous en sommes en 3 lignes, et propose la prochaine étape.
+
+## Agent skills
+
+### Issue tracker
+
+La spécification et les tickets sont des issues GitHub de `emiliebrg01/chatterbox-app`. Voir `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Les cinq étiquettes par défaut. Voir `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Un seul contexte : `GLOSSARY.md` et `docs/adr/` à la racine. Voir `docs/agents/domain.md`.
