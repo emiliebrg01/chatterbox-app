@@ -1,0 +1,21 @@
+# Documents du professeur : ils ne nous appartiennent pas
+cours/
+
+# Environnement Python et fichiers temporaires
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets : jamais dans un depot public
+.env
+.env.*
+!.env.example
+
+# Reglages personnels de Claude Code
+.claude/settings.local.json
+
+# Sons : voix de personnes et fichiers generes
+*.wav
+*.mp3
+*.flac
