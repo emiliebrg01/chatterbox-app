@@ -234,6 +234,7 @@ Les phrases entre guillemets sont mes mots.
 ### Décision 27 : les points validés dans la spécification
 - **Date** : 29/12/2026.
 - **Phrase trop longue** : conseil de l'agent écarté (refuser au-delà de 300 caractères). « Prévenir que c'est trop long et demander si on garde quand même. On peut rajouter un bouton ne plus demander au cas où on teste trop souvent. »
+- **Raison à l'oral** : « On peut faire des tests plus poussés si on le souhaite. Et si c'est une erreur on est prévenu. Dans l'autre cas la phrase trop longue était juste refusée, ce qui limite nos tests. »
 - **Abandon d'un essai trop long** : après 240 s, au lieu des 180 s conseillées par l'agent. Complète la décision 13.
 - **Liste des essais** : tri par date, suppression de plusieurs essais, ou tout vider après confirmation.
 - **Avertissement des 5 minutes** : règle fixe, la même sur tous les ordinateurs. Seul le temps restant s'adapte.
