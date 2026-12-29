@@ -225,12 +225,26 @@ Les phrases entre guillemets sont mes mots.
 
 - **Pourquoi pas 300, mes mots** : « On peut aller jusqu'à 300 mais après il y a un risque que ce soit trop long. » Précision : 200 tient aussi avec le ralentissement observé, de justesse. À 300, environ 257 s normalement et 436 s avec le ralentissement (estimations, au-delà de la plus longue phrase mesurée).
 
-### Décision 26 : une nouvelle session avant la spécification (Agents C1)
+### Décision 26 : la voix off complète aura sa propre spécification
 - **Date** : 29/12/2026.
-- **Options** : continuer dans la même session ; nouvelle session.
-- **Choix** : nouvelle session, sur mon idée.
-- **Raison à l'oral** : L'installation de chatterbox est terminée, pour éviter de polluer le contexte mieux vaut repartir d'un autre chat. Tout ce dont on a besoin se trouve dans les documents du projet.
-- **Ce qui passe d'une session à l'autre** : les fichiers du dépôt seulement. Si la spécification est incomplète, c'est qu'il manque quelque chose dans ces fichiers.
+- **Options** : A. tout dans une seule spécification ; B. d'abord la comparaison, la voix off complète ensuite.
+- **Choix** : B. « On fera la sienne plus tard. »
+- **Précision** : la limite de 5 minutes concerne seulement une comparaison (voir la décision 14).
+
+### Décision 27 : les points validés dans la spécification
+- **Date** : 29/12/2026.
+- **Phrase trop longue** : conseil de l'agent écarté (refuser au-delà de 300 caractères). « Prévenir que c'est trop long et demander si on garde quand même. On peut rajouter un bouton ne plus demander au cas où on teste trop souvent. »
+- **Abandon d'un essai trop long** : après 240 s, au lieu des 180 s conseillées par l'agent. Complète la décision 13.
+- **Liste des essais** : tri par date, suppression de plusieurs essais, ou tout vider après confirmation.
+- **Avertissement des 5 minutes** : règle fixe, la même sur tous les ordinateurs. Seul le temps restant s'adapte.
+- **En ligne** : les essais d'un visiteur disparaissent quand il ferme la page.
+
+### Décision 28 : l'écran est fait avec Gradio
+- **Date** : 29/12/2026.
+- **Options** : A. Gradio ; B. une page web sur mesure (HTML, CSS et JavaScript).
+- **Choix et raison** : A. « C'est plus simple puisqu'on veut une application qui marche en priorité. On pourra arranger le design plus tard si c'est nécessaire. »
+- **Conséquence** : l'écran ne contient aucune règle, pour pouvoir être remplacé sans refaire l'atelier.
+- **Case « Ne plus demander »** (décision 27) : elle vaut jusqu'à la fermeture de l'application, et un message de dépassement reste affiché.
 
 ### Où reprendre (29/12/2026)
 - **Terminé** : installation de Chatterbox, mesures, calcul de Web C1 (étapes 1 à 3).
