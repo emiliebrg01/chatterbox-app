@@ -1,0 +1,7 @@
+# Paquets nécessaires à l'application, avec leur version exacte.
+chatterbox-tts==0.1.7
+
+# Ne pas dépasser 81 : perth (le filigrane) a besoin de pkg_resources,
+# retiré de setuptools à partir de la version 82.
+# Vérifié par tests/test_filigrane.py.
+setuptools==81.0.0

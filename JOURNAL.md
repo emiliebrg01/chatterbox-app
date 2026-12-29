@@ -8,7 +8,7 @@ Les phrases entre guillemets sont mes mots.
 ### Décision 1 : Chatterbox est mon projet de preuve
 - **Options** : A. tout sur Chatterbox ; B. Chatterbox avec OceENS en secours ; C. OceENS pour Web C2.
 - **Choix** : Chatterbox. « On oublie OcéENS pour l'instant, on reviendra dessus seulement si on manque de temps. »
-- **Raison à l'oral** : "Je préfère repartir depuis du début avec un projet à moi qui me permettra de bien tout comprendre."
+- **Raison à l'oral** : "Je préfère repartir du début avec un projet à moi qui me permettra de bien tout comprendre."
 
 ### Décision 2 : utiliser les skills de Matt Pocock
 - **Choix** : le plugin `mattpocock-skills` 1.3.1, déjà installé, avec les règles écrites dans `CLAUDE.md`.
@@ -18,27 +18,28 @@ Les phrases entre guillemets sont mes mots.
 ### Décision 3 : le problème à résoudre a changé pendant l'entretien
 - **Supposition de l'agent** : le problème principal était les textes longs, coupés à 300 caractères.
 - **Mon vrai besoin** : « Ce qui me gêne vraiment c'est de ne pas pouvoir expérimenter les différents paramètres pour trouver la meilleure voix. » « J'aimerais pouvoir tester de nouvelles options avec ce modèle pour l'améliorer. »
-- **Aujourd'hui** : Claude écrit un fichier Python, que je lance pour créer la voix off avec mon modèle.
+- **Aujourd'hui** : "Claude écrit un fichier Python, que je lance pour créer la voix off avec mon modèle."
 - **Utile pour** : Agents C1, l'entretien a corrigé la demande de départ.
 
 ### Décision 4 : chercher la voix par comparaison
 - **Options** : A. un essai à la fois ; B. plusieurs essais côte à côte ; C. recherche automatique.
 - **Choix** : B. « J'aimerais comparer au moins deux essais en même temps, voire 3 si c'est possible. »
 - **Conseil de l'agent, écarté** : 4 essais à la fois.
-- **Raison à l'oral** : à compléter avec mes mots (pourquoi pas A ni C ?).
+- **Raison à l'oral** : Pas A car le but est de comparer différentes versions facilement. Pas C car les tests avec claude pour choisir les meilleurs paramêtre n'était pas concluant.
 
 ### Décision 5 : aller jusqu'à la voix off, en deux temps
 - **Options** : A. garder seulement la base voix off ; B. aller jusqu'à la voix off complète.
 - **Choix** : « B en deux temps ». D'abord comparer et enregistrer une base voix off, ensuite créer la voix off complète.
 - **Si le temps manque** : la voix off complète est la partie à réduire.
-- **Raison à l'oral** : à compléter avec mes mots.
+- **Raison à l'oral** : Le but principal est de comparer pour choisir la meilleure base de voix, mais si on veut une application vraiment utile, on peut envisager de tout faire dessus.
 
 ### Décision 6 : l'exigence chiffrée (Web C1)
 - **Exigence** : les 3 essais d'une comparaison, pour une seule phrase de test, sont prêts en 5 minutes au maximum.
 - **Mes mots** : « Pour une seule phrase oui 5 minutes max. »
 - **Options écartées** : 1 minute ; 15 minutes ou plus.
 - **Fixée avant toute mesure** : la durée réelle sur mon ordinateur est encore inconnue.
-- **Raison à l'oral** : à compléter avec mes mots (pourquoi 5 et pas 15 ?).
+- **Raison à l'oral** : Avec la version de claude ça mettait environ 5 minutes, il ne faut pas que ce soit plus long.
+- **Précision du 29/12/2026** : ces 5 minutes sont un souvenir, pas une mesure. « C'était sur l'autre ordi pour une phrase générée (environ). » L'exigence porte sur 3 essais : elle demande donc d'aller environ 3 fois plus vite que ce souvenir.
 
 ### Décision 7 : accès protégé et voix privées
 - **Options** : A. aucun accès protégé ; B. un nom et un code, prévus pour plusieurs personnes ; C. inscription ouverte à tous (écartée aussi).
@@ -50,7 +51,7 @@ Les phrases entre guillemets sont mes mots.
 ### Décision 8 : où tourne l'application
 - **Choix** : « Vraie application en local et démonstration en ligne. »
 - **Détail, options écartées et conséquences** : `docs/adr/0001-vraie-application-locale-demonstration-en-ligne.md`.
-- **À demander au professeur** : la démonstration en ligne avec un faux moteur vocal convient-elle pour Web C3 ?
+- **À demander au professeur** : la démonstration en ligne avec un faux moteur vocal convient-elle pour Web C3 ? En attente de réponse.
 
 ### Décision 9 : tous les réglages sont modifiables
 - **Conseil de l'agent, écarté** : laisser de côté `repetition_penalty`, `min_p` et `top_p`.
@@ -110,6 +111,7 @@ Les phrases entre guillemets sont mes mots.
 - **Conséquence** : aucun choix de langue dans la fenêtre ; la langue est écrite à un seul endroit du code.
 
 ### Décision 18 : seuls les essais sauvegardés sont gardés
+- **Révisée par la décision 23** (29/12/2026) : tous les essais sont maintenant gardés.
 - **Conseil de l'agent, écarté** : garder tous les essais, avec un bouton pour les vider.
 - **Mon choix et ma raison** : « Pour ne pas avoir trop de voix différentes je propose de mettre un bouton sauvegarder si l'une nous plaît. Sinon elle disparaît. »
 - **Le bouton** : « Sauvegarder cette base » (remplace « Garder cette base » de la décision 10). Il enregistre les réglages avec un nom, et garde le son de l'essai pour le réécouter.
@@ -131,6 +133,35 @@ Les phrases entre guillemets sont mes mots.
 - **Prochaine étape, pas encore commencée** : installer Chatterbox et mesurer une vraie génération, avant d'écrire la spécification. « On passera à l'installation plus tard. »
 - **À demander au professeur** : la démonstration en ligne avec des sons préparés convient-elle pour Web C3 ?
 
+### Décision 20 : décision de contexte, une nouvelle session (Agents C1)
+- **Date** : 29/12/2026.
+- **Options** : continuer dans la même session ; compactage (résumer la conversation pour continuer) ; délégation à un autre agent ; nouvelle session.
+- **Choix et raison** : « Avant de lancer l'installation de Chatterbox, j'ai préféré ouvrir un nouveau chat car la session actuelle devenait longue après le grill with docs. »
+- **Ce qui passe d'une session à l'autre** : `CLAUDE.md`, `JOURNAL.md`, `PREUVES.md`, `GLOSSARY.md` et `docs/`.
+
+### Décision 21 : installer la version publiée de Chatterbox
+- **Date** : 29/12/2026.
+- **Options** : A. version publiée 0.1.7 (PyPI) ; B. copie du dépôt GitHub, modifiable.
+- **Choix** : A, dans l'environnement isolé `.venv`, avec Python 3.12.10.
+- **Raison** : « Mon application est censée utiliser Chatterbox, pas le modifier, et si on a un bug quelque part ça viendra sûrement de ce qu'on a construit, pas de Chatterbox. De plus je n'ai que mon repo à gérer. »
+- **Ce qui ferait passer à B** : un bug dans Chatterbox impossible à contourner depuis l'application. « Je pourrais toujours récupérer le code GitHub après. »
+
+### Décision 22 : corriger le bug du filigrane en imposant setuptools 81.0.0
+- **Date** : 29/12/2026.
+- **Options** : A. imposer `setuptools` 81.0.0 ; B. installer `perth` depuis GitHub ; C. se passer du filigrane.
+- **Choix et raison** : A. « C'est plus simple et on sait que ça marche. »
+- **Limite connue** : on reste sur une ancienne version de `setuptools`.
+- **Diagnostic complet, avec la fausse piste** : `docs/diagnostics/001-filigrane-none.md`.
+
+### Décision 23 : tous les essais sont gardés dans une liste (révise la décision 18)
+- **Date** : 29/12/2026.
+- **Options** : A. effacer les essais non sauvegardés (décision 18) ; B. garder tous les essais dans une liste et choisir ceux à supprimer.
+- **Choix** : B. « Finalement j'ai changé d'avis [...], le mieux serait de garder tous les tests dans une liste avec les paramètres indiqués et on choisit de les supprimer. »
+- **Raison à l'oral** : « Pour ne laisser passer aucune bonne base de voix, il vaut mieux en avoir trop qu'en perdre des biens. »
+- **Ce qui disparaît** : l'effacement automatique, et l'avertissement avant une nouvelle comparaison.
+- **Ce qui reste** : le bouton « Sauvegarder cette base », qui donne un nom à un essai choisi ; le dossier exclu de Git.
+- **Conséquence sur la décision 12** : un essai identique est repris tant qu'il n'a pas été supprimé de la liste.
+
 ### Précisions que je rapporte du professeur (données à l'oral)
 - La limite est le 4 janvier 2027.
 - Agents C3 : « il faut trouver un bug, la commande qui le reproduit et une fausse piste qu'elle t'a permis d'écarter ». Cela remplace le bug du dépôt partagé cité dans la grille.
@@ -150,3 +181,4 @@ Les phrases entre guillemets sont mes mots.
 
 ### Pas encore mesuré
 - La durée d'une génération en français et la mémoire utilisée.
+
