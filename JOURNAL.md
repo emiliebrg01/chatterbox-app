@@ -179,6 +179,50 @@ Les phrases entre guillemets sont mes mots.
 - `multilingual_app.py`, ligne 235 : `text_input[:300]` coupe le texte à 300 caractères.
 - Chaque fichier audio contient un filigrane inaudible (PerTh).
 
+### Première génération en français (mesurée le 29/12/2026, une seule fois)
+- Script : `mesures/premiere_generation.py`. Phrase de 105 caractères, voix fournie par Chatterbox, réglages par défaut, graine 42.
+- Génération : 50,4 s, pour 4,9 s de son (10,3 s de calcul pour 1 s de son).
+- Chargement : 72,6 s, dont environ 56 s de téléchargement, seulement la première fois.
+- Mon avis : « La voix est pas mal. »
+- Supposition de l'agent, écartée à l'écoute : l'arrêt forcé (`forcing EOS token`) aurait pu couper la fin. « La phrase n'est pas coupée, elle est bien entière. »
+- Risque qui reste, lu dans le code de Chatterbox : cet arrêt se déclenche dès 2 tokens identiques, sans vérifier que la phrase est finie.
+- **Mon premier calcul (Web C1)** : 72,6 + 3 × 50,4 = 223,8 s, soit 3 min 43,8 s, pour une limite de 300 s. Marge : 76,2 s. Calcul prudent, car il compte le téléchargement.
+- **Limite de ce calcul** : il repose sur une seule génération et une seule longueur de phrase.
+
+### Série de 5 générations (mesurée le 29/12/2026)
+- Script : `mesures/serie_de_mesures.py`. Résultats : `mesures/serie_de_mesures.csv`.
+- Chargement sans téléchargement : 12,5 s.
+- Une comparaison de 3 essais (105 caractères) : 87,1 s, soit 29,5 s, 29,2 s et 28,4 s.
+- Phrase courte (47 caractères) : 25,9 s. Phrase longue (205 caractères) : 55,9 s.
+- **Écart inexpliqué** : la même phrase avec la même graine a pris 50,4 s la première fois et 29,5 s la deuxième, soit 1,7 fois plus. Cause non recherchée.
+- **Mon pari avant la mesure** : « le tout cumulé fera un peu plus de 5 minutes ».
+- **Mon calcul du cas défavorable (Web C1)**, phrase de 205 caractères : 12,5 + 3 × 55,9 = 180,2 s (3 min 0,2 s). Avec un ordinateur 1,7 fois plus lent : 306,34 s (5 min 6,34 s), donc **au-delà de la limite**.
+
+### La voix et l'accent changent d'un son à l'autre (écoute et mesure du 29/12/2026)
+- **Ma remarque à l'écoute** : la voix n'est pas la même, et « il y a un accent british sur la voix française » dans la série, absent de la première génération.
+- **Vérifié** : `premiere_generation.wav` et `moyenne_1.wav` (même phrase, même graine) contiennent exactement le même son. Après réécoute : « ils ont même accent ».
+- **Les 4 autres sons** ont une autre graine ou une autre phrase. Hauteur médiane : 142 à 174 Hz, au lieu de 132 Hz.
+- **Ce qu'on en retient** : la graine ne fixe pas une voix, elle fixe un tirage au hasard dont le résultat dépend aussi du texte.
+- **Lu dans la documentation de Chatterbox** : l'accent peut venir de la langue de la voix imitée ; elle conseille `cfg_weight` à 0. Pas testé.
+- **Choix** : pas de test maintenant. « Je ferai des modifs quand j'aurai l'app. »
+- **À traiter dans la spécification** : enregistrer la graine avec la base voix off ; la voix pourrait varier d'un morceau à l'autre dans la voix off complète.
+- **Utile pour Web C3** : un essai peut être rapide et sans erreur, mais avoir un mauvais accent. Seule l'écoute le voit, d'où le bouton « Son raté ».
+
+### Décision 24 : 5 minutes est une limite ferme (précise la décision 6)
+- **Date** : 29/12/2026.
+- **Options** : A. garder 5 minutes comme limite ferme ; B. changer la limite, par exemple 6 minutes.
+- **Choix et raison** : A. « Comme ça on a un objectif de limite plausible et effectivement devoir attendre plus pour tester la voix sera long. »
+
+### Décision 25 : phrase de test de 200 caractères au maximum, environ 150 par défaut (Web C1)
+- **Date** : 29/12/2026.
+- **Options** : A. 100 caractères ; B. 150 (conseil de l'agent) ; C. 200.
+- **Choix et raison** : C, avec une phrase par défaut plus courte. « On met une phrase par défaut qui en fait moins, 150, comme ça on a la marge mais si on veut tester plus on peut. »
+- **Phrase par défaut (149 caractères), validée** : « Bonjour et bienvenue dans cette nouvelle vidéo, aujourd'hui nous allons découvrir ensemble un outil très pratique pour créer facilement vos voix off. »
+- **Calcul du cas défavorable** (chargement + 3 essais, ordinateur 1,7 fois plus lent) : environ 231 s pour 150 caractères, environ 299,5 s pour 200, pour une limite de 300 s.
+- **Origine des chiffres** : durées d'un essai estimées entre les mesures à 105 et 205 caractères (41,1 s pour 150 ; 54,6 s pour 200). Le facteur 1,7 vient d'un seul écart observé.
+- **Limite connue** : à 200 caractères, il n'y a presque aucune marge dans le cas défavorable.
+- **Au-delà de 200** : l'application prévient et laisse choisir (décision 12).
+
 ### Pas encore mesuré
-- La durée d'une génération en français et la mémoire utilisée.
+- La mémoire utilisée, et une phrase proche de 300 caractères.
 
