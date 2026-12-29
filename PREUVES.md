@@ -4,7 +4,7 @@ Niveau visé : Outstanding partout, Solid si manque de temps. Au 29/12/2026 : pr
 
 | Compétence | À ouvrir | Ce qui manque |
 |---|---|---|
-| Agents C1, cadrer et découper | `JOURNAL.md`, décision 3 (la demande de départ corrigée par l'entretien) ; `GLOSSARY.md` ; `docs/adr/0001-vraie-application-locale-demonstration-en-ligne.md` ; `JOURNAL.md`, décision 20 (décision de contexte) | Spécification, 3 tickets ou plus, vraie dépendance, essai d'un ticket en session neuve |
+| Agents C1, cadrer et découper | `JOURNAL.md`, décision 3 (la demande de départ corrigée par l'entretien) ; `GLOSSARY.md` ; `docs/adr/0001-vraie-application-locale-demonstration-en-ligne.md` ; `JOURNAL.md`, décision 20 (décision de contexte) ; [spécification, issue 1](https://github.com/emiliebrg01/chatterbox-app/issues/1) ; `JOURNAL.md`, décisions 26 à 28 (ambiguïtés levées) | 3 tickets ou plus, vraie dépendance, essai d'un ticket en session neuve |
 | Agents C2, étendre et contrôler | rien | Instruction, blocage automatique, trace du déclenchement de chacun |
 | Agents C3, diagnostiquer | `docs/diagnostics/001-filigrane-none.md` (bug, commande, fausse piste, cause) ; `tests/test_filigrane.py` ; `requirements.txt` ; `JOURNAL.md`, décision 22 | Savoir l'expliquer à l'oral sans aide |
 | Web C1, un chiffre décide | `JOURNAL.md`, décisions 6, 12, 24 et 25 (exigence de 5 minutes, calcul, longueur maximale, et ce que voit l'utilisateur au-delà) ; `mesures/` (scripts et résultats) | Module unique, test avec faux moteur vocal |

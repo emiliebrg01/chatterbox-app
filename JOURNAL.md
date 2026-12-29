@@ -247,9 +247,9 @@ Les phrases entre guillemets sont mes mots.
 - **Case « Ne plus demander »** (décision 27) : elle vaut jusqu'à la fermeture de l'application, et un message de dépassement reste affiché.
 
 ### Où reprendre (29/12/2026)
-- **Terminé** : installation de Chatterbox, mesures, calcul de Web C1 (étapes 1 à 3).
-- **À faire maintenant** : étape 4, la spécification avec `/to-spec`. L'agent me montre le texte, et c'est moi qui publie sur GitHub. GitHub CLI (`gh`) est maintenant installé.
-- **À préciser dans la spécification** : trier ou vider facilement la liste des essais (décision 23) ; enregistrer la graine avec la base voix off ; la voix qui peut varier d'un morceau à l'autre.
+- **Terminé** : installation de Chatterbox, mesures, calcul de Web C1 (étapes 1 à 3) ; spécification publiée : https://github.com/emiliebrg01/chatterbox-app/issues/1
+- **À faire maintenant** : fin de l'étape 4, découper la spécification en tickets avec `/to-tickets`. L'agent me montre les tickets, et c'est moi qui les publie avec `gh`.
+- **À vérifier dans un ticket** : comment interrompre un essai en cours (annulation et limite de 240 s).
 
 ### Pas encore mesuré
 - La mémoire utilisée, et une phrase proche de 300 caractères.
