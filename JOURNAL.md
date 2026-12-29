@@ -223,6 +223,20 @@ Les phrases entre guillemets sont mes mots.
 - **Limite connue** : à 200 caractères, il n'y a presque aucune marge dans le cas défavorable.
 - **Au-delà de 200** : l'application prévient et laisse choisir (décision 12).
 
+- **Pourquoi pas 300, mes mots** : « On peut aller jusqu'à 300 mais après il y a un risque que ce soit trop long. » Précision : 200 tient aussi avec le ralentissement observé, de justesse. À 300, environ 257 s normalement et 436 s avec le ralentissement (estimations, au-delà de la plus longue phrase mesurée).
+
+### Décision 26 : une nouvelle session avant la spécification (Agents C1)
+- **Date** : 29/12/2026.
+- **Options** : continuer dans la même session ; nouvelle session.
+- **Choix** : nouvelle session, sur mon idée.
+- **Raison à l'oral** : L'installation de chatterbox est terminée, pour éviter de polluer le contexte mieux vaut repartir d'un autre chat. Tout ce dont on a besoin se trouve dans les documents du projet.
+- **Ce qui passe d'une session à l'autre** : les fichiers du dépôt seulement. Si la spécification est incomplète, c'est qu'il manque quelque chose dans ces fichiers.
+
+### Où reprendre (29/12/2026)
+- **Terminé** : installation de Chatterbox, mesures, calcul de Web C1 (étapes 1 à 3).
+- **À faire maintenant** : étape 4, la spécification avec `/to-spec`. L'agent me montre le texte, et c'est moi qui publie sur GitHub. GitHub CLI (`gh`) est maintenant installé.
+- **À préciser dans la spécification** : trier ou vider facilement la liste des essais (décision 23) ; enregistrer la graine avec la base voix off ; la voix qui peut varier d'un morceau à l'autre.
+
 ### Pas encore mesuré
 - La mémoire utilisée, et une phrase proche de 300 caractères.
 
