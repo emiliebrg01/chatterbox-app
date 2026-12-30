@@ -247,9 +247,37 @@ Les phrases entre guillemets sont mes mots.
 - **Conséquence** : l'écran ne contient aucune règle, pour pouvoir être remplacé sans refaire l'atelier.
 - **Case « Ne plus demander »** (décision 27) : elle vaut jusqu'à la fermeture de l'application, et un message de dépassement reste affiché.
 
+### Décision 29 : le découpage en 15 tickets
+- **Date** : 29/12/2026.
+- **Choix** : « Le découpage est bon. »
+- **Priorité proposée par l'agent** : tickets 1 à 9 avant le 4 janvier, puis 10 et 11 (garder les essais et les bases).
+- **Laissé volontairement sans ticket** : les corrections en production, car les erreurs ne sont pas encore connues ; mon instruction et mon blocage (Agents C2), prévus à l'étape 5.
+
+### Décision 30 : en ligne, la phrase est fixe
+- **Date** : 29/12/2026.
+- **Choix** : le choix de la phrase et l'avertissement des 5 minutes existent « que en local ».
+- **Raison donnée par l'agent** : un son préparé ne correspondrait pas à une autre phrase.
+- **Sons publiés** : une exception dans `.gitignore`, seulement pour les sons que j'ai sélectionnés.
+
+### Décision 31 : l'avertissement annonce un risque, pas une certitude
+- **Date** : 29/12/2026.
+- **Ma correction du ticket 6** : « on est pas sur que 201 ça dépasse les 5 minutes, ça dépend de si l'ordi et long ou pas. »
+- **Conséquence** : le message dit « pourrait dépasser 5 minutes ». Pour 3 essais de 201 caractères, le calcul donne environ 177 s sans ralentissement et 301 s avec. La règle reste fixe (décision 27).
+
+### Erreur trouvée dans la spécification (29/12/2026)
+- `repetition_penalty` y vaut 1,2 par défaut. C'est la valeur du modèle anglais ; le modèle multilingue, utilisé pour le français et pour mes mesures, a 2,0 (lu dans le code de Chatterbox 0.1.7).
+- Les tickets utilisent 2,0. L'issue 1 reste à corriger.
+
+### Décision 32 : décision de contexte, une nouvelle session pour les tickets (Agents C1)
+- **Date** : 29/12/2026.
+- **Options** : continuer dans la même session ; nouvelle session avant la spécification ; nouvelle session après la spécification.
+- **Choix** : après. J'avais d'abord prévu de changer avant la spécification, puis : « Je préfère faire to-spec ici. Je changerai de chat après. »
+- **Raison** (écrite quand je prévoyais de changer plus tôt) : « Pour éviter de polluer le contexte mieux vaut repartir d'un autre chat. Tout ce dont on a besoin se trouve dans les documents du projet. »
+- **Ce qui passe d'une session à l'autre** : les fichiers du dépôt et la spécification (issue 1).
+
 ### Où reprendre (29/12/2026)
 - **Terminé** : installation de Chatterbox, mesures, calcul de Web C1 (étapes 1 à 3) ; spécification publiée : https://github.com/emiliebrg01/chatterbox-app/issues/1
-- **À faire maintenant** : fin de l'étape 4, découper la spécification en tickets avec `/to-tickets`. L'agent me montre les tickets, et c'est moi qui les publie avec `gh`.
+- **À faire maintenant** : publier les 15 tickets (textes dans `docs/tickets/`), c'est moi qui lance les commandes. Ensuite, l'étape 5 et le ticket 1.
 - **À vérifier dans un ticket** : comment interrompre un essai en cours (annulation et limite de 240 s).
 
 ### Pas encore mesuré
