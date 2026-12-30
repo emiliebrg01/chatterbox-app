@@ -1,0 +1,2 @@
+# Le hook est lu par sh, qui refuse les fins de ligne de Windows.
+.githooks/* text eol=lf

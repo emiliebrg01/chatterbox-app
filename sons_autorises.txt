@@ -1,0 +1,3 @@
+# Les seuls sons qui peuvent être publiés, choisis par Emilie.
+# Une ligne par son : empreinte SHA-256, deux espaces, chemin du fichier.
+# Aucun son autorisé pour l'instant.
