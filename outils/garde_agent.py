@@ -20,7 +20,10 @@ GIT = rf"\bgit(?:\.exe)?(?:\s+-[cC]\s+{VALEUR}|\s+-\S+)*\s+"
 
 ENVOI = "envoyer du code sur GitHub ou fusionner est réservé à Emilie."
 CONTOURNEMENT = "le vigile des sons ne doit pas être contourné."
-LISTE_PROTEGEE = f"seule Emilie modifie {LISTE}. Montre-lui la ligne à ajouter."
+LISTE_PROTEGEE = (
+    f"seule Emilie modifie {LISTE}. Montre-lui la ligne à ajouter. "
+    "Pour la lire, utilise l'outil de lecture, pas une commande."
+)
 
 INTERDITS = [
     (GIT + r"push\b", ENVOI),

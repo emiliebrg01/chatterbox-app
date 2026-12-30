@@ -82,6 +82,14 @@ def test_l_agent_ne_modifie_pas_la_liste_des_sons(outil, chemin):
     assert demander(outil, file_path=chemin).returncode == REFUSE
 
 
+def test_le_refus_indique_comment_lire_la_liste():
+    # Observé dans deux sessions : l'agent voulait seulement lire la liste.
+    resultat = demander("Bash", command="cat sons_autorises.txt")
+
+    assert resultat.returncode == REFUSE
+    assert "Pour la lire, utilise l'outil de lecture" in resultat.stderr.decode("utf-8")
+
+
 def test_l_agent_modifie_les_autres_fichiers():
     # Le contenu peut parler de la liste : seul le fichier modifié compte.
     resultat = demander("Write", file_path="JOURNAL.md", content="sons_autorises.txt, git push")
