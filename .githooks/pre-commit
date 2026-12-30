@@ -1,0 +1,12 @@
+#!/bin/sh
+# Lancé par Git avant chaque commit. Un code de sortie autre que 0 annule le commit.
+# À activer une fois par ordinateur : git config core.hooksPath .githooks
+
+for python in .venv/Scripts/python.exe .venv/bin/python python3 python; do
+    if "$python" -c "" 2>/dev/null; then
+        exec "$python" outils/vigile_des_sons.py
+    fi
+done
+
+echo "COMMIT REFUSÉ : Python est introuvable, les sons ne peuvent pas être vérifiés." >&2
+exit 1

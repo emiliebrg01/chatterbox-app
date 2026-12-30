@@ -293,6 +293,21 @@ Les phrases entre guillemets sont mes mots.
 - **Les tickets** : l'issue 6 (mise en ligne) est bloquée par l'issue 3 (contrôles).
 - **Ma réponse à l'oral** : « on ne pourra pas vérifier que tout marche avec les tests et s'il y a une erreure, elle sera quand meme publié, pas bloquée ».
 
+### Décision 35 : bloquer les voix avant l'envoi (Agents C2)
+- **Date** : 30/12/2026.
+- **Les deux erreurs les plus graves** : « mettre une voix perso en ligne » et « Envoyer le code sur main sans mon accord ».
+- **Options** : A. un hook Git sur l'ordinateur ; B. un hook Claude Code ; C. un contrôle sur GitHub.
+- **Choix et raison** : A pour les voix. « il faut bloquer l'agent avant qu'il n'envoie sur github donc sur mon ordi ». Le dépôt est public : sur GitHub, il serait trop tard.
+- **Aussi validés, à faire ensuite** : un hook Claude Code pour l'envoi sur `main` ; mon instruction pour ajouter un son à la démonstration.
+- **Fonctionnement** : tout son absent de `sons_autorises.txt` est refusé, même ajouté de force. L'empreinte empêche de remplacer un son par un autre sous le même nom.
+- **Limites connues** : `git commit --no-verify` le contourne ; il faut l'activer sur chaque ordinateur ; un son renommé en `.txt` ou placé dans un `.zip` n'est pas vu.
+- **Tests** : `tests/test_vigile_des_sons.py`. Avec un vigile vide : 4 échecs et 2 réussites. Avec le vrai : 6 réussites.
+
+### Le vigile a bloqué un son dans le vrai dépôt (30/12/2026, Agents C2)
+- **Essai provoqué exprès**, avec un faux son qui contient seulement du texte : `git commit -m "Essai provoque du vigile"`.
+- **Message obtenu** : « COMMIT REFUSÉ : ces sons ne sont pas autorisés. - essai-vigile.m4a ».
+- **Pourquoi une instruction ne suffit pas, ma réponse à l'oral** : « Car c'est seulement une instruction, claude pourrait ne pas la suivre et rien ne le bloquerait ».
+
 ### Où reprendre (30/12/2026)
 - **Terminé** : installation de Chatterbox, mesures, calcul de Web C1 (étapes 1 à 3) ; spécification publiée : https://github.com/emiliebrg01/chatterbox-app/issues/1
 - **Étape 4 terminée côté GitHub** : 15 tickets publiés le 30/12/2026, issues 2 à 16, dépendances vérifiées sur GitHub. Le ticket N du découpage est l'issue N + 1.
