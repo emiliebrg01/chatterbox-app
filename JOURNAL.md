@@ -308,10 +308,19 @@ Les phrases entre guillemets sont mes mots.
 - **Message obtenu** : « COMMIT REFUSÉ : ces sons ne sont pas autorisés. - essai-vigile.m4a ».
 - **Pourquoi une instruction ne suffit pas, ma réponse à l'oral** : « Car c'est seulement une instruction, claude pourrait ne pas la suivre et rien ne le bloquerait ».
 
+### Décision 36 : trois actions interdites à l'agent (Agents C2)
+- **Date** : 30/12/2026.
+- **La faille que j'ai trouvée dans le vigile** : « Si jamais l'agent écris une voix que je n'ai pas validée dans le fichier txt ».
+- **Interdit à l'agent, validé** : envoyer du code sur GitHub ou fusionner ; contourner le vigile ; modifier `sons_autorises.txt`. « ok pour les trois interdictions ».
+- **Fonctionnement** : un hook Claude Code (`.claude/settings.json`) lance `outils/garde_agent.py` avant chaque commande ou modification de fichier de l'agent. Mon propre terminal n'est pas concerné. Si le garde tombe en panne, l'action est refusée.
+- **Tests** : `tests/test_garde_agent.py`. Avec un garde vide : 30 échecs et 12 réussites. Avec le vrai : 42 réussites.
+- **Blocage réel de l'agent, essai provoqué par lui** avec une commande sans danger, `echo "essai du garde : git push"`. Message : « ACTION REFUSÉE : envoyer du code sur GitHub ou fusionner est réservé à Emilie. »
+- **Limites connues** : le garde lit du texte. Une commande détournée peut passer, et une commande qui cite seulement un mot interdit est refusée, comme dans cet essai. L'agent peut encore modifier le garde lui-même : ma relecture de la pull request reste nécessaire.
+
 ### Où reprendre (30/12/2026)
 - **Terminé** : installation de Chatterbox, mesures, calcul de Web C1 (étapes 1 à 3) ; spécification publiée : https://github.com/emiliebrg01/chatterbox-app/issues/1
 - **Étape 4 terminée côté GitHub** : 15 tickets publiés le 30/12/2026, issues 2 à 16, dépendances vérifiées sur GitHub. Le ticket N du découpage est l'issue N + 1.
-- **À faire maintenant** : l'étape 5 (mon instruction et mon blocage, Agents C2), puis l'issue 2 dans une session neuve.
+- **À faire maintenant** : fin de l'étape 5 (les deux blocages sont faits, il reste mon instruction pour ajouter un son à la démonstration), puis l'issue 2 dans une session neuve.
 - **À vérifier dans un ticket** : comment interrompre un essai en cours (annulation et limite de 240 s).
 
 ### Pas encore mesuré
