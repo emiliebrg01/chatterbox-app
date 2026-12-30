@@ -266,7 +266,7 @@ Les phrases entre guillemets sont mes mots.
 
 ### Erreur trouvée dans la spécification (29/12/2026)
 - `repetition_penalty` y vaut 1,2 par défaut. C'est la valeur du modèle anglais ; le modèle multilingue, utilisé pour le français et pour mes mesures, a 2,0 (lu dans le code de Chatterbox 0.1.7).
-- Les tickets utilisent 2,0. L'issue 1 reste à corriger.
+- Les tickets utilisent 2,0. L'issue 1 a été corrigée le 29/12/2026.
 
 ### Décision 32 : décision de contexte, une nouvelle session pour les tickets (Agents C1)
 - **Date** : 29/12/2026.
@@ -275,9 +275,28 @@ Les phrases entre guillemets sont mes mots.
 - **Raison** (écrite quand je prévoyais de changer plus tôt) : « Pour éviter de polluer le contexte mieux vaut repartir d'un autre chat. Tout ce dont on a besoin se trouve dans les documents du projet. »
 - **Ce qui passe d'une session à l'autre** : les fichiers du dépôt et la spécification (issue 1).
 
-### Où reprendre (29/12/2026)
+### Décision 33 : un numéro aléatoire pour compter les personnes, en plus du pseudo (Web C3)
+- **Date** : 30/12/2026.
+- **Ma question** : « imagine qu'une même personne mette 2 pseudo différents, un un jour et l'autre un autre jour? Est ce grave pour référencer les problèmes? »
+- **Le problème** : compter les pseudos fausse le nombre de personnes touchées, donc le classement. Une personne avec deux pseudos compte double ; deux personnes avec le même pseudo comptent pour une.
+- **Options** : A. accepter la limite ; B. un numéro tiré au hasard, gardé dans le navigateur ; C. de vrais comptes.
+- **Choix et raison** : B. « Ok pour le numéro aléatoire, c'est bien mieux pour repérer le nombre d'erreur. » Précision : le numéro compte les personnes touchées, pas les erreurs.
+- **Limite acceptée** : « si une personne a une erreur avec deux ordinateur différent ça me semble normal de compter deux fois. »
+- **Le pseudo** : obligatoire. « on garde le pseudo à chaque fois ». Conseil de l'agent, écarté : le rendre facultatif.
+
+### Décision 34 : une pull request pour chaque changement de code
+- **Date** : 30/12/2026.
+- **Choix** : « Pour réaliser le code, on devra faire des pull requests à chaque fois. »
+- **Conséquence** : une branche et une pull request par ticket. La règle GitHub qui bloque une pull request rouge arrive avec l'issue 3 ; avant elle, rien n'empêche de fusionner une erreur.
+
+### Pourquoi la mise en ligne attend les contrôles (vraie dépendance, Agents C1)
+- **Les tickets** : l'issue 6 (mise en ligne) est bloquée par l'issue 3 (contrôles).
+- **Ma réponse à l'oral** : « on ne pourra pas vérifier que tout marche avec les tests et s'il y a une erreure, elle sera quand meme publié, pas bloquée ».
+
+### Où reprendre (30/12/2026)
 - **Terminé** : installation de Chatterbox, mesures, calcul de Web C1 (étapes 1 à 3) ; spécification publiée : https://github.com/emiliebrg01/chatterbox-app/issues/1
-- **À faire maintenant** : publier les 15 tickets (textes dans `docs/tickets/`), c'est moi qui lance les commandes. Ensuite, l'étape 5 et le ticket 1.
+- **Étape 4 terminée côté GitHub** : 15 tickets publiés le 30/12/2026, issues 2 à 16, dépendances vérifiées sur GitHub. Le ticket N du découpage est l'issue N + 1.
+- **À faire maintenant** : l'étape 5 (mon instruction et mon blocage, Agents C2), puis l'issue 2 dans une session neuve.
 - **À vérifier dans un ticket** : comment interrompre un essai en cours (annulation et limite de 240 s).
 
 ### Pas encore mesuré
