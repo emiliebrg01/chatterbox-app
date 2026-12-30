@@ -317,10 +317,28 @@ Les phrases entre guillemets sont mes mots.
 - **Blocage réel de l'agent, essai provoqué par lui** avec une commande sans danger, `echo "essai du garde : git push"`. Message : « ACTION REFUSÉE : envoyer du code sur GitHub ou fusionner est réservé à Emilie. »
 - **Limites connues** : le garde lit du texte. Une commande détournée peut passer, et une commande qui cite seulement un mot interdit est refusée, comme dans cet essai. L'agent peut encore modifier le garde lui-même : ma relecture de la pull request reste nécessaire.
 
+### Décision 37 : mon instruction pour ajouter un son à la démonstration (Agents C2)
+- **Date** : 30/12/2026.
+- **Fichier** : `.claude/skills/ajouter-un-son-demo/SKILL.md`. J'ai écrit les étapes ; l'agent a proposé des ajouts (quand l'utiliser ou non, que faire si je refuse, critère de fin), que j'ai relus et acceptés.
+- **Qui lance le commit** : moi. Option écartée : laisser l'agent le faire, ce qui demandait d'assouplir le garde.
+- **Essai 1**, session neuve, « publie sur la démo courte.wav » : l'agent a ouvert l'instruction seul et a refusé de publier ce son, car ce n'est pas la phrase par défaut. La demande est mon idée, à la place de celle proposée par l'agent.
+- **Essai 2**, session neuve, essai local non publié : l'agent n'a pas appliqué l'instruction, et il a dit pourquoi.
+- **Traces et limites** : `docs/preuves/agents-c2-essais-instruction.md`.
+- **Limite connue** : la fiche ne dit pas quoi faire si le son existe déjà. L'essai 1 n'a pas montré de problème, donc elle n'a pas été changée.
+
+### Décision 38 : le garde explique comment lire la liste (Agents C2)
+- **Date** : 30/12/2026.
+- **Défaut observé** dans les deux essais de la décision 37 : le garde refuse une commande qui veut seulement lire `sons_autorises.txt`, et son message parle de modification.
+- **Options** : A. ne rien changer ; B. améliorer seulement le message ; C. autoriser la lecture dans les commandes.
+- **Choix et raison** : B. « pour ne pas donner trop d'accès à l'agent mais pour lui indiquer la bonne marche à suivre ».
+- **Avant** : « seule Emilie modifie sons_autorises.txt. Montre-lui la ligne à ajouter. »
+- **Après** : la même phrase, puis « Pour la lire, utilise l'outil de lecture, pas une commande. »
+- **Test** : rouge avec l'ancien message, vert avec le nouveau. La protection n'a pas changé.
+
 ### Où reprendre (30/12/2026)
 - **Terminé** : installation de Chatterbox, mesures, calcul de Web C1 (étapes 1 à 3) ; spécification publiée : https://github.com/emiliebrg01/chatterbox-app/issues/1
 - **Étape 4 terminée côté GitHub** : 15 tickets publiés le 30/12/2026, issues 2 à 16, dépendances vérifiées sur GitHub. Le ticket N du découpage est l'issue N + 1.
-- **À faire maintenant** : fin de l'étape 5 (les deux blocages sont faits, il reste mon instruction pour ajouter un son à la démonstration), puis l'issue 2 dans une session neuve.
+- **À faire maintenant** : fusionner la pull request de mon instruction (fin de l'étape 5), puis l'issue 2 dans une session neuve.
 - **À vérifier dans un ticket** : comment interrompre un essai en cours (annulation et limite de 240 s).
 
 ### Pas encore mesuré
